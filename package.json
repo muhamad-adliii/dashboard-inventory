@@ -1,0 +1,24 @@
+{
+  "name": "gtw1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tailwindcss -i ./style.css -o ./output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhamad-adliii/inventory-dasboard.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/muhamad-adliii/inventory-dasboard/issues"
+  },
+  "homepage": "https://github.com/muhamad-adliii/inventory-dasboard#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.1"
+  }
+}
