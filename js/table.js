@@ -16,14 +16,15 @@ export async function tableData() {
             <td class="px-6 py-4 text-sm text-gray-600">${item.price}</td>
             <td class="px-6 py-4 text-sm text-gray-600">${item.type}</td>
             <td class="px-6 py-4 text-sm flex gap-3 items-center">
-                <i class="bi bi-pencil btnUpdate text-gray-600 cursor-pointer" data-id="${item.id}"
-                                                                                 data-name="${item.name}"                                   
-                                                                                 data-idProduct="${item.idProduct}"
-                                                                                 data-stock="${item.stock}"
-                                                                                 data-price="${item.price}"
-                                                                                 dataa-type="${item.type}"
-                ></i>
-                <i class="bi bi-trash text-gray-600 cursor-pointer" data-id="${item.id}"></i>
+                <i class="bi bi-pencil btnUpdate text-gray-600 cursor-pointer" 
+                    data-id="${item.id}"
+                    data-name="${item.name}"                                   
+                    data-id-product="${item.idProduct}"
+                    data-stock="${item.stock}"
+                    data-price="${item.price}"
+                    data-type="${item.type}">
+                </i>
+                <i class="bi bi-trash btnDelete text-gray-600 cursor-pointer" data-id="${item.id}"></i>
             </td>
         </tr>
         `;

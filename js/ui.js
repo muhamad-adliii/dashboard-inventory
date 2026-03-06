@@ -17,6 +17,8 @@ export function uiJs() {
   const closeAdd = document.getElementById("closeModal");
   const updateModal = document.getElementById("updateModal");
   const closeUpdate = document.getElementById("closeModalUpdate");
+  const deleteModal = document.getElementById("deleteModal");
+  const closeDelete = document.getElementById("closeDelete");
 
   let isCollapsed = false;
 
@@ -91,7 +93,6 @@ export function uiJs() {
   });
   // pop up update
 
-
   closeUpdate.addEventListener("click", () => {
     updateModal.classList.add("hidden");
     updateModal.classList.remove("flex");
@@ -101,6 +102,19 @@ export function uiJs() {
     if (e.target === updateModal) {
       updateModal.classList.add("hidden");
       updateModal.classList.remove("flex");
+    }
+  });
+
+  // delete
+  closeDelete.addEventListener("click", () => {
+    deleteModal.classList.add("hidden");
+    deleteModal.classList.remove("flex");
+  });
+
+  deleteModal.addEventListener("click", (e) => {
+    if (e.target === deleteModal) {
+      deleteModal.classList.add("hidden");
+      deleteModal.classList.remove("flex")
     }
   });
 }

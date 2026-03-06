@@ -294,6 +294,28 @@
                     </form>
                 </div>
             </div>
+
+            <!-- pop up delete -->
+            <div id="deleteModal" class="fixed inset-0 bg-black/40 items-center justify-center z-40 hidden"
+                role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <div class="bg-[#ffffff] w-full max-w-lg rounded-xl m-auto shadow-lg p-6 mt-52 relative">
+                    <div class="flex items-center justify-between">
+                        <h2 class="capitalize text-lg font-semibold text-[#344054]">add new inventory</h2>
+                        <button id="closeDelete" class="text-[#344054] text-2xl">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                    </div>
+                    <!-- form -->
+                    <form action="" id="formDelete" class="mt-5 flex flex-col gap-3 max-w-md text-[#344054]">
+                        <div class="text-center text-xl capitalize font-medium">
+                            <h3>are you sure want to delete this item?</h3>
+                        </div>
+                        <button type="submit"
+                            class="mt-4 translate-x-36 py-2 max-w-32 rounded-xl hover:bg-red-600 bg-red-500 text-white capitalize transition">delete</button>
+                    </form>
+                </div>
+            </div>
+
         </div>
     </div>
 

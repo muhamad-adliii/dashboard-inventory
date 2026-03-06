@@ -1,8 +1,14 @@
 import { tableData } from "./table.js";
-import { addInventory, getInventory, updateInventory } from "./api.js";
+import {
+  addInventory,
+  getInventory,
+  updateInventory,
+  deleteInventory,
+} from "./api.js";
 
 export function crudJs() {
   let currentId = null;
+  let currentDeletedId = null;
   function addinven() {
     const form = document.getElementById("formAnggota");
 
@@ -59,6 +65,29 @@ export function crudJs() {
   formUpd.addEventListener("submit", (e) => {
     e.preventDefault();
     updateInven(currentId);
+  });
+
+  // delete
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("btnDelete")) {
+      currentDeletedId = e.target.dataset.id;
+
+      deleteModal.classList.remove("hidden");
+      deleteModal.classList.add("flex");
+
+      console.log("delete id:", id);
+    }
+  });
+
+  const formDelete = document.getElementById("formDelete");
+
+  formDelete.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    await deleteInventory(currentDeletedId);
+    deleteModal.classList.add("hidden");
+
+    tableData();
   });
 
   addinven();
