@@ -1,0 +1,29 @@
+{
+  "inventory": [
+    {
+      "id": "dd50",
+      "name": "handphone",
+      "idProduct": "HP4567",
+      "stock": 90,
+      "price": 9000000,
+      "type": "electronics"
+    },
+    {
+      "id": "c8a9",
+      "name": "laptop",
+      "idProduct": "LP2891",
+      "stock": 90,
+      "price": 90000000,
+      "type": "electronics"
+    },
+    {
+      "name": "ssad",
+      "idProduct": "KS56",
+      "stock": 1,
+      "price": 1,
+      "type": "electronics",
+      "id": "7688"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -15,6 +15,8 @@ export function uiJs() {
   const buttonAdd = document.getElementById("buttonAdd");
   const addModal = document.getElementById("addMoodal");
   const closeAdd = document.getElementById("closeModal");
+  const updateModal = document.getElementById("updateModal");
+  const closeUpdate = document.getElementById("closeModalUpdate");
 
   let isCollapsed = false;
 
@@ -69,7 +71,7 @@ export function uiJs() {
     profileMenu.classList.toggle("hidden");
   });
 
-  // pop up
+  // pop up add
 
   buttonAdd.addEventListener("click", () => {
     addModal.classList.remove("hidden");
@@ -85,6 +87,20 @@ export function uiJs() {
     if (e.target === addModal) {
       addModal.classList.add("hidden");
       addModal.classList.remove("flex");
+    }
+  });
+  // pop up update
+
+
+  closeUpdate.addEventListener("click", () => {
+    updateModal.classList.add("hidden");
+    updateModal.classList.remove("flex");
+  });
+
+  updateModal.addEventListener("click", (e) => {
+    if (e.target === updateModal) {
+      updateModal.classList.add("hidden");
+      updateModal.classList.remove("flex");
     }
   });
 }

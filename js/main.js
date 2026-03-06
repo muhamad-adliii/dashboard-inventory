@@ -1,13 +1,7 @@
 import { uiJs } from "./ui.js";
 import { tableData } from "./table.js";
+import { crudJs } from "./crud.js";
 
-let inventory = [];
-
-fetch("../data/data.json")
-  .then((res) => res.json())
-  .then((data) => {
-    inventory = data;
-    tableData();
-  });
-
+tableData();
 uiJs();
+crudJs();

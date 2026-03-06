@@ -150,7 +150,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </nav>
@@ -178,7 +177,6 @@
                             Add New Inventory
                         </button>
                     </div>
-
                 </div>
                 <!-- table -->
                 <div class="mt-8 px-5">
@@ -205,49 +203,13 @@
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr class="border-b-2 hover:bg-gray-50 capitalize">
-                                    <td class="px-6 py-4 text-sm text-gray-900">1</td>
-                                    <td class="px-6 py-4 text-sm text-gray-900">Product 1</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">SKU001</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">150</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">$25.00</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">electronics</td>
-                                    <td class="px-6 py-4 text-sm flex gap-3 items-center"><i
-                                            class="bi bi-pencil text-gray-600 cursor-pointer"></i>
-                                        <i class="bi bi-trash text-gray-600 cursor-pointer"></i>
-                                    </td>
-                                </tr>
-                                <tr class="border-b-2 hover:bg-gray-50 capitalize">
-                                    <td class="px-6 py-4 text-sm text-gray-900">2</td>
-                                    <td class="px-6 py-4 text-sm text-gray-900">Product 2</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">SKU002</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">200</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">$35.00</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">electronics</td>
-                                    <td class="px-6 py-4 text-sm flex gap-3 items-center"><i
-                                            class="bi bi-pencil text-gray-600 cursor-pointer"></i>
-                                        <i class="bi bi-trash text-gray-600 cursor-pointer"></i>
-                                    </td>
-                                </tr>
-                                <tr class="border-b-2 hover:bg-gray-50 capitalize">
-                                    <td class="px-6 py-4 text-sm text-gray-900">3</td>
-                                    <td class="px-6 py-4 text-sm text-gray-900">Product 3</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">SKU003</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">75</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">$45.00</td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">electronics</td>
-                                    <td class="px-6 py-4 text-sm flex gap-3 items-center"><i
-                                            class="bi bi-pencil text-gray-600 cursor-pointer"></i>
-                                        <i class="bi bi-trash text-gray-600 cursor-pointer"></i>
-                                    </td>
-                                </tr>
+                            <tbody id="tableAnggota">
                             </tbody>
                         </table>
                     </div>
                 </div>
             </main>
-            <!-- pop up -->
+            <!-- pop up add -->
             <div id="addMoodal" class="fixed inset-0 bg-black/40 items-center justify-center z-40 hidden" role="dialog"
                 aria-modal="true" aria-labelledby="modalTitle">
                 <div class="bg-[#ffffff] w-full max-w-lg rounded-xl m-auto shadow-lg p-6 mt-28 relative">
@@ -258,30 +220,73 @@
                         </button>
                     </div>
                     <!-- form -->
-                    <form action="" class="mt-5 flex flex-col gap-3 max-w-md text-[#344054]">
+                    <form action="" id="formAnggota" class="mt-5 flex flex-col gap-3 max-w-md text-[#344054]">
                         <div class="flex flex-col gap-2 capitalize">
                             <label for="">product name</label>
-                            <input type="text"
+                            <input type="text" id="name"
                                 class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
                         </div>
                         <div class="flex flex-col capitalize gap-2">
                             <label for="">product id</label>
-                            <input type="number"
+                            <input type="text" id="idProduct"
                                 class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
                         </div>
                         <div class="flex flex-col capitalize gap-2">
                             <label for="">stock</label>
-                            <input type="number"
+                            <input type="number" id="stock"
                                 class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
                         </div>
                         <div class="flex flex-col capitalize gap-2">
                             <label for="">price</label>
-                            <input type="number"
+                            <input type="number" id="price"
                                 class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
                         </div>
                         <div class="flex flex-col capitalize gap-2">
                             <label for="">type</label>
-                            <input type="text"
+                            <input type="text" id="type"
+                                class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
+                        </div>
+                        <button type="submit"
+                            class="mt-4 py-2 max-w-32 rounded-xl hover:bg-blue-600 bg-blue-500 text-white capitalize transition">save</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- pop up edit -->
+            <div id="updateModal" class="fixed inset-0 bg-black/40 items-center justify-center z-40 hidden"
+                role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <div class="bg-[#ffffff] w-full max-w-lg rounded-xl m-auto shadow-lg p-6 mt-28 relative">
+                    <div class="flex items-center justify-between">
+                        <h2 class="capitalize text-lg font-semibold text-[#344054]">add new inventory</h2>
+                        <button id="closeModalUpdate" class="text-[#344054] text-2xl">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                    </div>
+                    <!-- form -->
+                    <form action="" id="formUpdate" class="mt-5 flex flex-col gap-3 max-w-md text-[#344054]">
+                        <div class="flex flex-col gap-2 capitalize">
+                            <label for="">product name</label>
+                            <input type="text" id="upd_name"
+                                class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
+                        </div>
+                        <div class="flex flex-col capitalize gap-2">
+                            <label for="">product id</label>
+                            <input type="text" id="upd_idProduct"
+                                class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
+                        </div>
+                        <div class="flex flex-col capitalize gap-2">
+                            <label for="">stock</label>
+                            <input type="number" id="upd_stock"
+                                class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
+                        </div>
+                        <div class="flex flex-col capitalize gap-2">
+                            <label for="">price</label>
+                            <input type="number" id="upd_price"
+                                class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
+                        </div>
+                        <div class="flex flex-col capitalize gap-2">
+                            <label for="">type</label>
+                            <input type="text" id="upd_type"
                                 class="w-full px-3 py-1 focus:ring-2 focus:ring-blue-500 border-2 border-gray-400 rounded-md outline-none">
                         </div>
                         <button type="submit"
